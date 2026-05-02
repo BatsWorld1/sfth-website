@@ -33,10 +33,10 @@ export default function World() {
           className="space-y-7 font-body text-[16px] md:text-[17px] leading-[1.8] text-bone/85 text-balance"
         >
           <p>
-            The Shrouded Frontier sits at the galaxy&apos;s edge. Four worlds locked under a corrupt noble
-            House. Wealth, weapons, and territory bent toward one purpose. Around them, smaller factions
-            break and bend, some opposing the House, some serving it, all of them caught inside a war they
-            didn&apos;t ask to fight.
+            The Shrouded Frontier sits at the galaxy&apos;s edge. Independent and lawless worlds, fought over
+            by factions with their own ambitions, codes, and grudges. No central authority holds them. The
+            strongest hand writes the rules, and the rules change with every contract that lands on the
+            board.
           </p>
           <p>
             <span className="text-amber font-medium">Wraith</span> is a bounty hunter. One arm short of who he
