@@ -3,25 +3,150 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0e0a08;
+  --bone: #ebe2d4;
+  --dim: rgba(235, 226, 212, 0.55);
+  --muted: rgba(235, 226, 212, 0.3);
+  --amber: #d97a1f;
+  --rust: #8b2a1a;
+  --ember: #f5b042;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--bone);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Atmospheric overlays — applied site-wide */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  will-change: transform;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 220px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Hero fog drift — slow horizontal motion, alternating */
+@keyframes fog-drift {
+  0% {
+    transform: translateX(-6%) translateZ(0);
+  }
+  100% {
+    transform: translateX(6%) translateZ(0);
+  }
+}
+
+.fog-drift {
+  animation: fog-drift 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Loader bar slide */
+@keyframes loader-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.loader-slide {
+  animation: loader-slide 0.9s ease-in-out infinite;
+}
+
+/* Section divider — metallic plate with micro-rivets */
+.divider-plate {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(217, 122, 31, 0.4) 50%,
+    transparent 100%
+  );
+}
+
+.divider-plate::before,
+.divider-plate::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--amber);
+  opacity: 0.6;
+}
+
+.divider-plate::before {
+  left: calc(50% - 80px);
+}
+
+.divider-plate::after {
+  right: calc(50% - 80px);
+}
+
+/* Reduce motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar — quiet */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 122, 31, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 122, 31, 0.4);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .tracking-cta {
+    letter-spacing: 0.25em;
+  }
+  .tracking-label {
+    letter-spacing: 0.35em;
   }
 }
