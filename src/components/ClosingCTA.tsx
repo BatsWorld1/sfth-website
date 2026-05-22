@@ -132,8 +132,9 @@ export default function ClosingCTA() {
           transition={{ duration: 0.8, delay: 0.25, ease }}
         >
           <a
-            id="discord"
-            href="#"
+            href="https://store.steampowered.com/app/4544460/Shrouded_Frontier/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block font-cta text-[14px] font-bold tracking-cta uppercase px-12 py-5 bg-amber text-bg rounded-[3px] transition-all duration-300 ease-out3 hover:bg-ember hover:-translate-y-0.5 hover:shadow-[0_14px_50px_rgba(217,122,31,0.4)] active:scale-[0.98]"
           >
             Wishlist on Steam

@@ -56,7 +56,9 @@ export default function Hero() {
           className="relative flex flex-wrap items-center justify-center gap-4"
         >
           <a
-            href="#wishlist"
+            href="https://store.steampowered.com/app/4544460/Shrouded_Frontier/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="group relative font-cta text-[13px] font-bold tracking-cta uppercase px-9 py-4 bg-amber text-bg rounded-[3px] transition-all duration-300 ease-out3 hover:bg-ember hover:-translate-y-0.5 hover:shadow-[0_10px_40px_rgba(217,122,31,0.4)] active:scale-[0.98]"
           >
             Wishlist on Steam
